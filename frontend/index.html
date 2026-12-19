@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NavSmart | Smart Navigation System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">NAV<span>SMART</span></div>
+
+    <div class="nav-status">
+        <span class="status-dot"></span>
+        Navigation Online
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="heading">
+        <p class="subtitle">INTELLIGENT ROUTE PLANNING</p>
+
+        <h1>Navigate Smarter.<br>
+            <span>Travel Better.</span>
+        </h1>
+
+        <p class="description">
+            Find the shortest path between locations using
+            Dijkstra's shortest path algorithm.
+        </p>
+    </section>
+
+    <section class="planner">
+
+        <div class="input-card">
+            <h2>Plan Your Journey</h2>
+
+            <p class="card-description">
+                Choose your starting point and destination.
+            </p>
+
+            <label for="source">Starting Location</label>
+
+            <select id="source">
+                <option value="">Select starting location</option>
+                <option value="College">College</option>
+                <option value="Railway Station">Railway Station</option>
+                <option value="Bus Stand">Bus Stand</option>
+                <option value="Shopping Mall">Shopping Mall</option>
+                <option value="Airport">Airport</option>
+                <option value="Hospital">Hospital</option>
+            </select>
+
+            <label for="destination">Destination</label>
+
+            <select id="destination">
+                <option value="">Select destination</option>
+                <option value="College">College</option>
+                <option value="Railway Station">Railway Station</option>
+                <option value="Bus Stand">Bus Stand</option>
+                <option value="Shopping Mall">Shopping Mall</option>
+                <option value="Airport">Airport</option>
+                <option value="Hospital">Hospital</option>
+            </select>
+
+            <button id="swapLocations" type="button">
+                ⇅ Swap Locations
+            </button>
+
+            <button id="findRoute" type="button">
+                Find Shortest Route →
+            </button>
+
+            <button id="clearRoute" type="button">
+                Clear Route
+            </button>
+
+            <p id="message" aria-live="polite"></p>
+        </div>
+
+        <div class="result-card">
+
+            <h2>Route Information</h2>
+
+            <div id="emptyState">
+                <div class="route-icon">⌖</div>
+
+                <h3>Ready for your journey?</h3>
+
+                <p>
+                    Select your locations to calculate
+                    the shortest route.
+                </p>
+            </div>
+
+            <div id="routeResult" class="hidden">
+
+                <div class="distance-box">
+                    <p>Dijkstra Distance</p>
+                    <h1 id="distance">0 km</h1>
+                </div>
+
+                <div class="distance-box">
+                    <p>Actual Road Distance</p>
+                    <h1 id="roadDistance">Calculating...</h1>
+                </div>
+
+                <div class="distance-box">
+                    <p>Estimated Travel Time</p>
+                    <h1 id="travelTime">Calculating...</h1>
+                </div>
+
+                <h3>Shortest Route</h3>
+
+                <div id="routePath"></div>
+
+                <div class="directions-section">
+                    <h3>Turn-by-Turn Directions</h3>
+
+                    <div id="directionsList">
+                        <p>Find a route to see directions.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <section class="map-section">
+
+        <div class="section-heading">
+            <div>
+                <p class="subtitle">REAL-TIME MAP VIEW</p>
+                <h2>Explore Your Route</h2>
+                <p>View locations and the calculated road route.</p>
+            </div>
+
+            <span class="map-status">
+                <span class="status-dot"></span>
+                Map Active
+            </span>
+        </div>
+
+        <div id="map"></div>
+
+    </section>
+
+    <section class="network-section">
+
+        <p class="subtitle">LOCATION NETWORK</p>
+
+        <h2>Connected Locations</h2>
+
+        <p>
+            These locations form the sample graph
+            used by the navigation algorithm.
+        </p>
+
+        <div class="network-grid">
+
+            <div class="location">College</div>
+            <div class="location">Railway Station</div>
+            <div class="location">Bus Stand</div>
+            <div class="location">Shopping Mall</div>
+            <div class="location">Airport</div>
+            <div class="location">Hospital</div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>NavSmart | Smart Navigation System</p>
+    <p>Powered by Java DSA, Dijkstra Algorithm and OpenStreetMap</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
